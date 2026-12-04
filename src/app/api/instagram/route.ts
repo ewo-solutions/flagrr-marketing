@@ -126,7 +126,7 @@ export async function GET() {
       .slice(0, LIMIT);
     return NextResponse.json(
       { posts },
-      { headers: { "Cache-Control": `public, s-maxage=${feedUrl ? FEED_REVALIDATE_SECONDS : REVALIDATE_SECONDS}, stale-while-revalidate=86400` } },
+      { headers: { "Cache-Control": `public, s-maxage=${feedUrl ? FEED_REVALIDATE_SECONDS : REVALIDATE_SECONDS}, stale-while-revalidate=600` } },
     );
   } catch (err) {
     console.error("[instagram] feed failed:", err instanceof Error ? err.message : err);
